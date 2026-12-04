@@ -2,7 +2,12 @@ from models import db
 from sqlalchemy.orm import sessionmaker
 
 def get_session():
-    # Abrir uma sessão
+    session = None
+    try:
+        # Abrir uma sessão
         Session = sessionmaker(bind=db)
         session = Session()
-        return session
+        yield session # generator
+    finally:
+        if session is not None:
+            session.close()
