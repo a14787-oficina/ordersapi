@@ -14,7 +14,7 @@ async def index():
     return { "message": "Auth router begins here"}
 
 def create_token(user_id):
-    expiration_date = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRES_MINUTES):
+    expiration_date = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRES_MINUTES)
     dic_info = { "sub": user_id, "exp": expiration_date}
     encoded_jwt = jwt.encode(dic_info,SECRET_KEY,ALGORITHM)
     token = f"hfsdkhfds"
